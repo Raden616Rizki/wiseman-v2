@@ -16,6 +16,12 @@ body {
   background: var(--bg);
 }
 
+input,
+button {
+  font: inherit;
+}
+
+/* ---------- Layout ---------- */
 .app {
   display: flex;
   justify-content: center;
@@ -42,12 +48,8 @@ body {
   color: var(--item);
 }
 
-/* ukuran sesuai wireframe */
 .tasks {
   min-height: 560px;
-}
-.chat {
-  height: 240px;
 }
 .game {
   height: 640px;
@@ -56,7 +58,7 @@ body {
   height: 160px;
 }
 
-/* Panel tugas */
+/* ---------- Panel tugas ---------- */
 .title-input {
   width: 100%;
   height: 40px;
@@ -164,4 +166,135 @@ body {
   margin: 24px 0 0;
   font-size: 14px;
   opacity: 0.8;
+}
+
+/* ---------- Panel chat ---------- */
+.chat {
+  height: 480px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-setup {
+  margin: auto;
+  text-align: center;
+  font-size: 14px;
+}
+.chat-hint {
+  opacity: 0.6;
+  font-size: 13px;
+}
+.chat-warn {
+  color: #ff8a80;
+}
+.chat-progress {
+  font-size: 12px;
+  opacity: 0.7;
+  word-break: break-word;
+}
+
+.chat-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+.bubble.user {
+  align-self: flex-end;
+  background: var(--item);
+  color: var(--text);
+}
+.bubble.assistant {
+  align-self: flex-start;
+  background: #333;
+}
+
+.actions-box {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #555;
+  font-size: 13px;
+}
+.actions-box ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+}
+.chat-form input {
+  flex: 1;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--item);
+  color: var(--text);
+}
+
+.chat-btn {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--item);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.chat-btn.small {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.chat-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1200px) {
+  .app {
+    flex-direction: column;
+    align-items: center;
+  }
+  .col-left,
+  .col-right {
+    width: 100%;
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 24px 12px;
+    gap: 40px;
+  }
+  .col {
+    gap: 40px;
+  }
+  .panel {
+    padding: 24px;
+  }
+}
+
+@media (hover: none) {
+  .remove {
+    opacity: 0.6;
+  }
 }

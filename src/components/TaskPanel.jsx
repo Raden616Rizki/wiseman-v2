@@ -1,11 +1,6 @@
-import { useLocalStorage } from '../hooks/useLocalStorage';
 import TaskItem from './TaskItem';
 
-export default function TaskPanel() {
-    const [plan, setPlan] = useLocalStorage('daily-plan', {
-        title: 'Rencana Hari Ini',
-        tasks: [],
-    });
+export default function TaskPanel({ plan, setPlan }) {
 
     const total = plan.tasks.reduce((s, t) => s + t.points, 0);
     const earned = plan.tasks.filter((t) => t.done).reduce((s, t) => s + t.points, 0);
